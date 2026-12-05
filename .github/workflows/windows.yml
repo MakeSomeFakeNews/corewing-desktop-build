@@ -1,0 +1,85 @@
+name: windows-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch / tag / commit of the source repository
+        default: feature/desktop-edition
+      mode:
+        description: Build mode
+        type: choice
+        options: [release, debug]
+        default: release
+      analyze:
+        description: Also run flutter analyze
+        type: boolean
+        default: false
+
+concurrency:
+  group: windows-${{ inputs.ref }}
+  cancel-in-progress: true
+
+env:
+  # The lockfile pins this hosted URL; keep pub resolving against the same one.
+  PUB_HOSTED_URL: https://pub.flutter-io.cn
+  FLUTTER_VERSION: 3.47.9
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Allow long paths
+        run: git config --global core.longpaths true
+
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          repository: MakeSomeFakeNews/corewing_flutter
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          path: src
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Flutter doctor
+        run: flutter doctor -v
+
+      - name: Pub get
+        working-directory: src
+        run: flutter pub get
+
+      - name: Analyze
+        if: ${{ inputs.analyze }}
+        working-directory: src
+        run: flutter analyze
+
+      - name: Build Windows
+        working-directory: src
+        run: flutter build windows --${{ inputs.mode }}
+
+      - name: Package (password-protected)
+        working-directory: src
+        shell: pwsh
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          $mode = "${{ inputs.mode }}"
+          $dir = if ($mode -eq "debug") { "Debug" } else { "Release" }
+          $out = "build\windows\x64\runner\$dir"
+          if (-not (Test-Path $out)) { throw "build output not found: $out" }
+          7z a -t7z -mhe=on "-p$env:ARTIFACT_PASSWORD" "$env:GITHUB_WORKSPACE\CoreWing-windows-$mode.7z" ".\$out\*"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoreWing-windows-${{ inputs.mode }}
+          path: CoreWing-windows-${{ inputs.mode }}.7z
+          retention-days: 7
+          if-no-files-found: error
