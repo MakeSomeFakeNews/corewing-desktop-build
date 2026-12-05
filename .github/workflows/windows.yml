@@ -15,6 +15,10 @@ on:
         description: Also run flutter analyze
         type: boolean
         default: false
+      release:
+        description: Publish the build as a GitHub Release (release mode only)
+        type: boolean
+        default: true
 
 concurrency:
   group: windows-${{ inputs.ref }}
@@ -29,6 +33,8 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
     steps:
       - name: Allow long paths
         run: git config --global core.longpaths true
@@ -64,22 +70,51 @@ jobs:
         working-directory: src
         run: flutter build windows --${{ inputs.mode }}
 
-      - name: Package (password-protected)
+      - name: Package
+        id: pkg
         working-directory: src
         shell: pwsh
-        env:
-          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
         run: |
           $mode = "${{ inputs.mode }}"
           $dir = if ($mode -eq "debug") { "Debug" } else { "Release" }
           $out = "build\windows\x64\runner\$dir"
           if (-not (Test-Path $out)) { throw "build output not found: $out" }
-          7z a -t7z -mhe=on "-p$env:ARTIFACT_PASSWORD" "$env:GITHUB_WORKSPACE\CoreWing-windows-$mode.7z" ".\$out\*"
+          $m = Select-String -Path pubspec.yaml -Pattern '^version:\s*([0-9.]+)\+?(\d*)'
+          $version = $m.Matches[0].Groups[1].Value
+          $build = $m.Matches[0].Groups[2].Value
+          $sha = (git rev-parse --short HEAD)
+          $stage = "$env:RUNNER_TEMP\pkg\CoreWing"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item ".\$out\*" $stage -Recurse
+          7z a -tzip -mx=7 "$env:GITHUB_WORKSPACE\CoreWing-windows-x64.zip" "$stage"
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "build=$build" >> $env:GITHUB_OUTPUT
+          "sha=$sha" >> $env:GITHUB_OUTPUT
 
-      - name: Upload
+      - name: Publish release
+        if: ${{ inputs.release && inputs.mode == 'release' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = "${{ steps.pkg.outputs.version }}"
+          $tag = "v$version-win.${{ github.run_number }}"
+          $notes = @"
+          CoreWing 电脑版 (Windows 10 / 11, 64 位)
+
+          - 版本 $version (构建 ${{ steps.pkg.outputs.build }}, 源码 ${{ steps.pkg.outputs.sha }}, 分支 ${{ inputs.ref }})
+          - 下载 CoreWing-windows-x64.zip, 解压后运行 CoreWing\CoreWing.exe
+          - 程序未签名, 首次运行如被 SmartScreen 拦截, 点"更多信息 → 仍要运行"
+          - OpenIPC 网卡和处于刷写 (DFU) 模式的飞控需要先用 Zadig 装 WinUSB 驱动
+          "@
+          Set-Content -Path notes.md -Value $notes -Encoding utf8
+          gh release create $tag "CoreWing-windows-x64.zip" --repo "${{ github.repository }}" --title "CoreWing Windows $version (#${{ github.run_number }})" --notes-file notes.md --latest
+
+      - name: Upload artifact
+        if: ${{ !(inputs.release && inputs.mode == 'release') }}
         uses: actions/upload-artifact@v4
         with:
           name: CoreWing-windows-${{ inputs.mode }}
-          path: CoreWing-windows-${{ inputs.mode }}.7z
+          path: CoreWing-windows-x64.zip
           retention-days: 7
           if-no-files-found: error
