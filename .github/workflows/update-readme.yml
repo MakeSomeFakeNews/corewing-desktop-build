@@ -1,0 +1,43 @@
+name: update-readme
+
+# Rewrites the download links and the version history in README.md from the
+# published releases. Called by the build workflows after they publish; can
+# also be run by hand (for example after editing a release's notes).
+on:
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Regenerate README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_readme.py "${{ github.repository }}"
+
+      - name: Commit
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update downloads and version history" -- README.md
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1

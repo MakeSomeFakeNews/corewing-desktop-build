@@ -1,0 +1,126 @@
+name: android-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch / tag / commit of the source repository
+        default: master
+      release:
+        description: Publish the build as a GitHub Release
+        type: boolean
+        default: true
+      notes:
+        description: What changed in this build (one item per line, shown in the release and the README history)
+        default: ''
+
+concurrency:
+  group: android-${{ inputs.ref }}
+  cancel-in-progress: true
+
+env:
+  # The lockfile pins this hosted URL; keep pub resolving against the same one.
+  PUB_HOSTED_URL: https://pub.flutter-io.cn
+  FLUTTER_VERSION: 3.47.9
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          repository: MakeSomeFakeNews/corewing_flutter
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          path: src
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        working-directory: src
+        run: flutter pub get
+
+      # Signed with the signing config the source repository carries, the same
+      # one local release builds use.
+      - name: Build APK
+        working-directory: src
+        run: flutter build apk --release
+
+      - name: Package
+        id: pkg
+        working-directory: src
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$apk"
+          line=$(grep -E '^version:' pubspec.yaml | head -1)
+          version=$(echo "$line" | sed -E 's/^version:[[:space:]]*([0-9.]+).*/\1/')
+          build=$(echo "$line" | sed -nE 's/^version:[[:space:]]*[0-9.]+\+([0-9]+).*/\1/p')
+          cp "$apk" "$GITHUB_WORKSPACE/CoreWing-android-arm64.apk"
+          {
+            echo "version=$version"
+            echo "build=$build"
+            echo "sha=$(git rev-parse --short HEAD)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        if: ${{ inputs.release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+          BUILD: ${{ steps.pkg.outputs.build }}
+          SHA: ${{ steps.pkg.outputs.sha }}
+          REF: ${{ inputs.ref }}
+        run: |
+          tag="v${VERSION}-android.${{ github.run_number }}"
+          {
+            echo "## 更新内容"
+            echo
+            if [ -n "${NOTES//[[:space:]]/}" ]; then
+              printf '%s\n' "$NOTES" | sed -e 's/\r$//' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*[-*][[:space:]]*//' -e 's/^/- /'
+            else
+              echo "- 例行构建"
+            fi
+            echo
+            echo "## 安装说明"
+            echo
+            echo "CoreWing 安卓版 (arm64 手机 / 平板)"
+            echo
+            echo "- 版本 ${VERSION} (构建 ${BUILD}, 源码 ${SHA}, 分支 ${REF})"
+            echo "- 下载 CoreWing-android-arm64.apk 后直接安装"
+            echo "- 手机上已装有应用商店版本时, 签名不同会提示无法覆盖安装, 需要先卸载原来的版本"
+          } > notes.md
+          # Not marked latest: releases/latest/download/CoreWing-windows-x64.zip
+          # must keep pointing at a Windows release.
+          gh release create "$tag" "CoreWing-android-arm64.apk" --repo "${{ github.repository }}" --title "CoreWing Android ${VERSION} (#${{ github.run_number }})" --notes-file notes.md --latest=false
+
+      - name: Upload artifact
+        if: ${{ !inputs.release }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoreWing-android
+          path: CoreWing-android-arm64.apk
+          retention-days: 7
+          if-no-files-found: error
+
+  readme:
+    needs: build
+    if: ${{ inputs.release }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/update-readme.yml

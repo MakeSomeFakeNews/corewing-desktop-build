@@ -1,30 +1,60 @@
-# CoreWing 电脑版
+# CoreWing
 
-CoreWing 调参 App 的电脑版 (Windows)。
+CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 
 ## 下载
 
-**[下载最新版 CoreWing-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/latest/download/CoreWing-windows-x64.zip)**
+<!-- downloads:start -->
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.14/CoreWing-windows-x64.zip) — 2.1.16 (#14), 2026-12-08
+<!-- downloads:end -->
 
-历史版本见 [Releases](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases)。
+Windows 最新版也可以用这个固定地址: <https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/latest/download/CoreWing-windows-x64.zip>
+
+## 历史版本
+
+<!-- history:start -->
+| 日期 | 平台 | 版本 | 下载 | 更新内容 |
+| --- | --- | --- | --- | --- |
+| 2026-12-08 | Windows | 2.1.16 (#14) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.14/CoreWing-windows-x64.zip) | 修复航线保存后再打开 / 导入失败<br>地图支持鼠标滚轮缩放<br>修复写入参数并重启后卡在读取参数<br>修复飞控断电重连后可能识别不到飞控<br>页面切换改为直接切换, 并去掉每秒一次的界面卡顿 |
+| 2026-12-07 | Windows | 2.1.16 (#13) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.13/CoreWing-windows-x64.zip) | ArduPilot 舵机 / 通道 / 模式配置统一为与串口设置相同的表格<br>故障保护等卡片式页面排版放宽 |
+| 2026-12-07 | Windows | 2.1.16 (#12) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.12/CoreWing-windows-x64.zip) | 遥测界面改回与手机版相同的布局 |
+| 2026-12-07 | Windows | 2.1.16 (#11) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.11/CoreWing-windows-x64.zip) | 分享文件改为"另存为"<br>iNav / Betaflight / Rotorflight 调参侧栏默认展开<br>ArduPilot 飞行数据页改为仪表盘布局, 舵机 / 通道配置改为表格 |
+| 2026-12-07 | Windows | 2.1.16 (#10) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.10/CoreWing-windows-x64.zip) | 输入框改为直接在原处编辑, 单个数值的输入改为小弹窗 (回车确定, Esc 取消) |
+| 2026-12-07 | Windows | 2.1.16 (#9) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.9/CoreWing-windows-x64.zip) | 3D 机型预览可以显示了<br>页面切换改为淡入, 减轻卡顿<br>ArduPilot 调参页适配电脑屏幕: 串口设置改为表格, 飞行数据重排, 卡片按窗口宽度分列 |
+| 2026-12-07 | Windows | 2.1.16 (#7) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.7/CoreWing-windows-x64.zip) | 修复串口能识别到但连接后无法通信的问题 |
+| 2026-12-05 | Windows | 2.1.16 (#5) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.5/CoreWing-windows-x64.zip) | 首个 Windows 版本: 电脑版界面 (左侧导航, 首页 / 设备 / 工具 / 我的)<br>支持串口 / UDP / TCP 连接飞控, 图传与 OpenIPC, 飞控固件烧录 |
+<!-- history:end -->
+
+全部版本见 [Releases](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases)。
 
 ## 使用
+
+### Windows
 
 1. 系统要求: Windows 10 / 11, 64 位。
 2. 解压 zip, 运行 `CoreWing\CoreWing.exe` (整个文件夹要放在一起, 不要只拷出 exe)。
 3. 程序未签名, 首次运行如被 SmartScreen 拦截, 点"更多信息 → 仍要运行"。
 
-### 驱动
+驱动:
 
 - 串口连接飞控: 一般免驱; 个别 USB 转串口芯片 (CP210x / CH340) 需要装各自的驱动。
 - 飞控固件烧录 (DFU 模式) 和 OpenIPC 网卡: 需要先用 [Zadig](https://zadig.akeo.ie/) 给设备装 WinUSB 驱动, 否则能看到设备但打不开。
 
+### Android
+
+1. 系统要求: arm64 的安卓手机 / 平板。
+2. 下载 apk 后直接安装 (需要允许安装来自浏览器 / 文件管理器的应用)。
+3. 已装有应用商店版本时, 签名不同会提示无法覆盖安装, 需要先卸载原来的版本。
+
 ## 关于本仓库
 
-本仓库只负责编译, 不包含应用源码: 工作流用只读部署密钥从私有仓库检出源码, 在 GitHub 托管的 Windows 机器上编译并发布到 Releases。
+本仓库只负责编译, 不包含应用源码: 工作流用只读部署密钥从私有仓库检出源码, 在 GitHub 托管的机器上编译并发布到 Releases; 上面的下载链接和历史版本由工作流在每次发布后自动更新。
 
-触发编译 (需要仓库写权限): Actions → windows-build → Run workflow, 或
+触发编译 (需要仓库写权限): Actions → windows-build / android-build → Run workflow, 或
 
 ```
-gh workflow run windows.yml --repo MakeSomeFakeNews/corewing-desktop-build -f ref=<分支>
+gh workflow run windows.yml --repo MakeSomeFakeNews/corewing-desktop-build -f ref=<分支> -f notes=$'第一条更新内容\n第二条更新内容'
+gh workflow run android.yml --repo MakeSomeFakeNews/corewing-desktop-build -f ref=<分支> -f notes=$'第一条更新内容\n第二条更新内容'
 ```
+
+`notes` 一行一条, 会写进该版本的发布说明和上面的历史版本表。

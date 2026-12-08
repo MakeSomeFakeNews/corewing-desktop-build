@@ -19,6 +19,9 @@ on:
         description: Publish the build as a GitHub Release (release mode only)
         type: boolean
         default: true
+      notes:
+        description: What changed in this build (one item per line, shown in the release and the README history)
+        default: ''
 
 concurrency:
   group: windows-${{ inputs.ref }}
@@ -93,22 +96,35 @@ jobs:
 
       - name: Publish release
         if: ${{ inputs.release && inputs.mode == 'release' }}
-        shell: pwsh
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+          BUILD: ${{ steps.pkg.outputs.build }}
+          SHA: ${{ steps.pkg.outputs.sha }}
+          REF: ${{ inputs.ref }}
         run: |
-          $version = "${{ steps.pkg.outputs.version }}"
-          $tag = "v$version-win.${{ github.run_number }}"
-          $notes = @"
-          CoreWing 电脑版 (Windows 10 / 11, 64 位)
-
-          - 版本 $version (构建 ${{ steps.pkg.outputs.build }}, 源码 ${{ steps.pkg.outputs.sha }}, 分支 ${{ inputs.ref }})
-          - 下载 CoreWing-windows-x64.zip, 解压后运行 CoreWing\CoreWing.exe
-          - 程序未签名, 首次运行如被 SmartScreen 拦截, 点"更多信息 → 仍要运行"
-          - OpenIPC 网卡和处于刷写 (DFU) 模式的飞控需要先用 Zadig 装 WinUSB 驱动
-          "@
-          Set-Content -Path notes.md -Value $notes -Encoding utf8
-          gh release create $tag "CoreWing-windows-x64.zip" --repo "${{ github.repository }}" --title "CoreWing Windows $version (#${{ github.run_number }})" --notes-file notes.md --latest
+          tag="v${VERSION}-win.${{ github.run_number }}"
+          {
+            echo "## 更新内容"
+            echo
+            if [ -n "${NOTES//[[:space:]]/}" ]; then
+              printf '%s\n' "$NOTES" | sed -e 's/\r$//' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*[-*][[:space:]]*//' -e 's/^/- /'
+            else
+              echo "- 例行构建"
+            fi
+            echo
+            echo "## 安装说明"
+            echo
+            echo "CoreWing 电脑版 (Windows 10 / 11, 64 位)"
+            echo
+            echo "- 版本 ${VERSION} (构建 ${BUILD}, 源码 ${SHA}, 分支 ${REF})"
+            echo "- 下载 CoreWing-windows-x64.zip, 解压后运行 CoreWing\\CoreWing.exe"
+            echo "- 程序未签名, 首次运行如被 SmartScreen 拦截, 点\"更多信息 → 仍要运行\""
+            echo "- OpenIPC 网卡和处于刷写 (DFU) 模式的飞控需要先用 Zadig 装 WinUSB 驱动"
+          } > notes.md
+          gh release create "$tag" "CoreWing-windows-x64.zip" --repo "${{ github.repository }}" --title "CoreWing Windows ${VERSION} (#${{ github.run_number }})" --notes-file notes.md --latest
 
       - name: Upload artifact
         if: ${{ !(inputs.release && inputs.mode == 'release') }}
@@ -118,3 +134,10 @@ jobs:
           path: CoreWing-windows-x64.zip
           retention-days: 7
           if-no-files-found: error
+
+  readme:
+    needs: build
+    if: ${{ inputs.release && inputs.mode == 'release' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/update-readme.yml
