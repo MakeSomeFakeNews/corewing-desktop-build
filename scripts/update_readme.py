@@ -39,12 +39,19 @@ def releases(repo):
 
 
 def platform_of(tag):
-    m = re.match(r"^v(?P<version>[0-9.]+)-(?P<key>[a-z]+)\.(?P<run>\d+)$", tag)
+    # v<version>-<build number>-<platform>.<run>; releases made before the
+    # build number was part of the tag have no <build number>.
+    m = re.match(
+        r"^v(?P<version>[0-9.]+)(-(?P<build>\d+))?-(?P<key>[a-z]+)\.(?P<run>\d+)$",
+        tag,
+    )
     if not m:
         return None
+    label = m["version"]
+    label += f" ({m['build']})" if m["build"] else f" (#{m['run']})"
     for key, name, _ in PLATFORMS:
         if key == m["key"]:
-            return key, name, m["version"], m["run"]
+            return key, name, label
     return None
 
 
@@ -84,11 +91,11 @@ def render(repo):
         latest = next((x for x in rows if x[1][0] == key), None)
         if latest is None:
             continue
-        r, (_, _, version, run), asset = latest
+        r, (_, _, label), asset = latest
         downloads.append(
             f"- **{name}** ({requirement}): "
             f"[{asset['name']}]({asset['browser_download_url']}) — "
-            f"{version} (#{run}), {r['published_at'][:10]}"
+            f"{label}, {r['published_at'][:10]}"
         )
     if not downloads:
         downloads.append("暂无可下载的版本。")
@@ -97,10 +104,10 @@ def render(repo):
         "| 日期 | 平台 | 版本 | 下载 | 更新内容 |",
         "| --- | --- | --- | --- | --- |",
     ]
-    for r, (_, name, version, run), asset in rows[:HISTORY_ROWS]:
+    for r, (_, name, label), asset in rows[:HISTORY_ROWS]:
         notes = "<br>".join(cell(n) for n in notes_of(r["body"])) or "—"
         history.append(
-            f"| {r['published_at'][:10]} | {name} | {version} (#{run}) | "
+            f"| {r['published_at'][:10]} | {name} | {label} | "
             f"[下载]({asset['browser_download_url']}) | {notes} |"
         )
     if len(rows) > HISTORY_ROWS:

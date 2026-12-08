@@ -89,7 +89,11 @@ jobs:
           $stage = "$env:RUNNER_TEMP\pkg\CoreWing"
           New-Item -ItemType Directory -Force $stage | Out-Null
           Copy-Item ".\$out\*" $stage -Recurse
-          7z a -tzip -mx=7 "$env:GITHUB_WORKSPACE\CoreWing-windows-x64.zip" "$stage"
+          # The build number is part of the file name so every build has its
+          # own download link and a downloaded file says which build it is.
+          $asset = "CoreWing-$version-$build-windows-x64.zip"
+          7z a -tzip -mx=7 "$env:GITHUB_WORKSPACE\$asset" "$stage"
+          "asset=$asset" >> $env:GITHUB_OUTPUT
           "version=$version" >> $env:GITHUB_OUTPUT
           "build=$build" >> $env:GITHUB_OUTPUT
           "sha=$sha" >> $env:GITHUB_OUTPUT
@@ -104,8 +108,9 @@ jobs:
           BUILD: ${{ steps.pkg.outputs.build }}
           SHA: ${{ steps.pkg.outputs.sha }}
           REF: ${{ inputs.ref }}
+          ASSET: ${{ steps.pkg.outputs.asset }}
         run: |
-          tag="v${VERSION}-win.${{ github.run_number }}"
+          tag="v${VERSION}-${BUILD}-win.${{ github.run_number }}"
           {
             echo "## 更新内容"
             echo
@@ -120,18 +125,18 @@ jobs:
             echo "CoreWing 电脑版 (Windows 10 / 11, 64 位)"
             echo
             echo "- 版本 ${VERSION} (构建 ${BUILD}, 源码 ${SHA}, 分支 ${REF})"
-            echo "- 下载 CoreWing-windows-x64.zip, 解压后运行 CoreWing\\CoreWing.exe"
+            echo "- 下载 ${ASSET}, 解压后运行 CoreWing\\CoreWing.exe"
             echo "- 程序未签名, 首次运行如被 SmartScreen 拦截, 点\"更多信息 → 仍要运行\""
             echo "- OpenIPC 网卡和处于刷写 (DFU) 模式的飞控需要先用 Zadig 装 WinUSB 驱动"
           } > notes.md
-          gh release create "$tag" "CoreWing-windows-x64.zip" --repo "${{ github.repository }}" --title "CoreWing Windows ${VERSION} (#${{ github.run_number }})" --notes-file notes.md --latest
+          gh release create "$tag" "$ASSET" --repo "${{ github.repository }}" --title "CoreWing Windows ${VERSION} (${BUILD})" --notes-file notes.md --latest
 
       - name: Upload artifact
         if: ${{ !(inputs.release && inputs.mode == 'release') }}
         uses: actions/upload-artifact@v4
         with:
           name: CoreWing-windows-${{ inputs.mode }}
-          path: CoreWing-windows-x64.zip
+          path: ${{ steps.pkg.outputs.asset }}
           retention-days: 7
           if-no-files-found: error
 

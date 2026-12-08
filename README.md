@@ -9,7 +9,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
-Windows 最新版也可以用这个固定地址: <https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/latest/download/CoreWing-windows-x64.zip>
+文件名里带版本号和构建号 (如 `CoreWing-2.1.17-1815-windows-x64.zip`), 每个构建的下载地址各不相同。
 
 ## 历史版本
 

@@ -73,8 +73,12 @@ jobs:
           line=$(grep -E '^version:' pubspec.yaml | head -1)
           version=$(echo "$line" | sed -E 's/^version:[[:space:]]*([0-9.]+).*/\1/')
           build=$(echo "$line" | sed -nE 's/^version:[[:space:]]*[0-9.]+\+([0-9]+).*/\1/p')
-          cp "$apk" "$GITHUB_WORKSPACE/CoreWing-android-arm64.apk"
+          # The build number is part of the file name so every build has its
+          # own download link and a downloaded file says which build it is.
+          asset="CoreWing-${version}-${build}-android-arm64.apk"
+          cp "$apk" "$GITHUB_WORKSPACE/$asset"
           {
+            echo "asset=$asset"
             echo "version=$version"
             echo "build=$build"
             echo "sha=$(git rev-parse --short HEAD)"
@@ -89,8 +93,9 @@ jobs:
           BUILD: ${{ steps.pkg.outputs.build }}
           SHA: ${{ steps.pkg.outputs.sha }}
           REF: ${{ inputs.ref }}
+          ASSET: ${{ steps.pkg.outputs.asset }}
         run: |
-          tag="v${VERSION}-android.${{ github.run_number }}"
+          tag="v${VERSION}-${BUILD}-android.${{ github.run_number }}"
           {
             echo "## 更新内容"
             echo
@@ -105,19 +110,17 @@ jobs:
             echo "CoreWing 安卓版 (arm64 手机 / 平板)"
             echo
             echo "- 版本 ${VERSION} (构建 ${BUILD}, 源码 ${SHA}, 分支 ${REF})"
-            echo "- 下载 CoreWing-android-arm64.apk 后直接安装"
+            echo "- 下载 ${ASSET} 后直接安装"
             echo "- 手机上已装有应用商店版本时, 签名不同会提示无法覆盖安装, 需要先卸载原来的版本"
           } > notes.md
-          # Not marked latest: releases/latest/download/CoreWing-windows-x64.zip
-          # must keep pointing at a Windows release.
-          gh release create "$tag" "CoreWing-android-arm64.apk" --repo "${{ github.repository }}" --title "CoreWing Android ${VERSION} (#${{ github.run_number }})" --notes-file notes.md --latest=false
+          gh release create "$tag" "$ASSET" --repo "${{ github.repository }}" --title "CoreWing Android ${VERSION} (${BUILD})" --notes-file notes.md --latest=false
 
       - name: Upload artifact
         if: ${{ !inputs.release }}
         uses: actions/upload-artifact@v4
         with:
           name: CoreWing-android
-          path: CoreWing-android-arm64.apk
+          path: ${{ steps.pkg.outputs.asset }}
           retention-days: 7
           if-no-files-found: error
 
