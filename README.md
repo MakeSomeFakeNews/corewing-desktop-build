@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.14/CoreWing-windows-x64.zip) — 2.1.16 (#14), 2026-12-08
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.17-1815-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.17-1815-win.15/CoreWing-2.1.17-1815-windows-x64.zip) — 2.1.17 (1815), 2026-12-08
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | Windows | 2.1.17 (1815) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.17-1815-win.15/CoreWing-2.1.17-1815-windows-x64.zip) | 安装包文件名带上版本号和构建号 |
 | 2026-12-08 | Android | 2.1.16 (#2) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) | 首个通过自动构建发布的安卓安装包 |
 | 2026-12-08 | Windows | 2.1.16 (#14) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.14/CoreWing-windows-x64.zip) | 修复航线保存后再打开 / 导入失败<br>地图支持鼠标滚轮缩放<br>修复写入参数并重启后卡在读取参数<br>修复飞控断电重连后可能识别不到飞控<br>页面切换改为直接切换, 并去掉每秒一次的界面卡顿 |
 | 2026-12-07 | Windows | 2.1.16 (#13) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-win.13/CoreWing-windows-x64.zip) | ArduPilot 舵机 / 通道 / 模式配置统一为与串口设置相同的表格<br>故障保护等卡片式页面排版放宽 |
