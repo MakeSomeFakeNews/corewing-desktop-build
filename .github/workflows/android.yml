@@ -37,6 +37,9 @@ jobs:
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           path: src
+          # The video plugin's capture-card support builds libusb / libuvc from
+          # submodules (public upstream repositories).
+          submodules: recursive
 
       - name: Set up Java
         uses: actions/setup-java@v4
