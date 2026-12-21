@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.18-1828-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.18-1828-win.20/CoreWing-2.1.18-1828-windows-x64.zip) — 2.1.18 (1828), 2026-12-21
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.18-1829-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.18-1829-win.21/CoreWing-2.1.18-1829-windows-x64.zip) — 2.1.18 (1829), 2026-12-21
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-21 | Windows | 2.1.18 (1829) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.18-1829-win.21/CoreWing-2.1.18-1829-windows-x64.zip) | 修复电脑版输入框（如 UDP / TCP 连接的主机地址）显示为灰块的问题<br>遥测页统一布局：ArduPilot/PX4、iNav/Betaflight、CRSF 三类遥测页的浮层位置与地图行为保持一致<br>遥测地图手势优化：单指拖动退出跟随，缩放不再退出跟随并自动重新居中<br>地图瓦片自动缓存默认开启 |
 | 2026-12-21 | Windows | 2.1.18 (1828) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.18-1828-win.20/CoreWing-2.1.18-1828-windows-x64.zip) | 遥测页统一布局：ArduPilot/PX4、iNav/Betaflight、CRSF 三类遥测页的浮层位置与地图行为保持一致<br>遥测地图手势优化：单指拖动退出跟随，缩放不再退出跟随并自动重新居中<br>地图瓦片自动缓存默认开启<br>电脑版导出文件选择目录更稳定<br>依赖库升级 |
 | 2026-12-08 | Windows | 2.1.17 (1815) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.17-1815-win.15/CoreWing-2.1.17-1815-windows-x64.zip) | 安装包文件名带上版本号和构建号 |
 | 2026-12-08 | Android | 2.1.16 (#2) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) | 首个通过自动构建发布的安卓安装包 |
