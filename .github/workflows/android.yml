@@ -21,7 +21,7 @@ concurrency:
 env:
   # The lockfile pins this hosted URL; keep pub resolving against the same one.
   PUB_HOSTED_URL: https://pub.flutter-io.cn
-  FLUTTER_VERSION: 3.47.9
+  FLUTTER_VERSION: 3.50.3
 
 jobs:
   build:
