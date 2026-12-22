@@ -73,7 +73,11 @@ def cell(text):
 
 
 def asset_of(release):
+    """The file to link: the Windows installer when the release has one."""
     assets = release.get("assets") or []
+    setup = [a for a in assets if a["name"].endswith("-setup.exe")]
+    if setup:
+        return setup[0]
     return assets[0] if assets else None
 
 

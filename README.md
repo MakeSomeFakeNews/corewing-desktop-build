@@ -9,7 +9,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
-文件名里带版本号和构建号 (如 `CoreWing-2.1.17-1815-windows-x64.zip`), 每个构建的下载地址各不相同。
+文件名里带版本号和构建号 (如 `CoreWing-2.1.19-1836-windows-x64-setup.exe`), 每个构建的下载地址各不相同。Windows 版每个构建同时提供安装包 (`-setup.exe`) 和免安装的 zip, 都在对应的 [Release](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases) 里。
 
 ## 历史版本
 
@@ -38,8 +38,9 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ### Windows
 
 1. 系统要求: Windows 10 / 11, 64 位。
-2. 解压 zip, 运行 `CoreWing\CoreWing.exe` (整个文件夹要放在一起, 不要只拷出 exe)。
-3. 程序未签名, 首次运行如被 SmartScreen 拦截, 点"更多信息 → 仍要运行"。
+2. 安装版 (推荐): 运行 `CoreWing-<版本>-<构建号>-windows-x64-setup.exe`, 默认装到当前用户 (不需要管理员), 安装时也可以选"为所有用户安装"。之后从开始菜单或桌面图标打开。升级时直接运行新的安装包覆盖安装, 设置和数据保留; 卸载在"设置 → 应用"里。
+3. 免安装版: 解压 zip, 运行 `CoreWing\CoreWing.exe` (整个文件夹要放在一起, 不要只拷出 exe)。
+4. 程序未签名, 首次运行 (安装包或 exe) 如被 SmartScreen 拦截, 点"更多信息 → 仍要运行"。
 
 驱动:
 

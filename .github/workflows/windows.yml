@@ -42,6 +42,11 @@ jobs:
       - name: Allow long paths
         run: git config --global core.longpaths true
 
+      - name: Check out build scripts
+        uses: actions/checkout@v4
+        with:
+          path: ci
+
       - name: Check out source
         uses: actions/checkout@v4
         with:
@@ -89,11 +94,43 @@ jobs:
           $stage = "$env:RUNNER_TEMP\pkg\CoreWing"
           New-Item -ItemType Directory -Force $stage | Out-Null
           Copy-Item ".\$out\*" $stage -Recurse
+          if ($mode -eq "release") {
+            # App-local MSVC runtime (msvcp140 / vcruntime140 …), so the app
+            # starts on PCs without the VC++ Redistributable installed.
+            $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+            $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending | Select-Object -First 1
+            if ($crt) {
+              Copy-Item "$($crt.FullName)\*.dll" $stage -Force
+              Write-Host "Bundled MSVC runtime from $($crt.FullName)"
+            } else {
+              Write-Warning "MSVC runtime redist not found; package relies on the VC++ Redistributable"
+            }
+          }
           # The build number is part of the file name so every build has its
           # own download link and a downloaded file says which build it is.
           $asset = "CoreWing-$version-$build-windows-x64.zip"
           7z a -tzip -mx=7 "$env:GITHUB_WORKSPACE\$asset" "$stage"
+          $assets = @($asset)
+          if ($mode -eq "release") {
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+            if (-not (Test-Path $iscc)) {
+              choco install innosetup -y --no-progress
+              if ($LASTEXITCODE -ne 0) { throw "Inno Setup install failed" }
+            }
+            $setupBase = "CoreWing-$version-$build-windows-x64-setup"
+            & $iscc /Q "/DAppVersion=$version" "/DAppBuild=$build" "/DSourceDir=$stage" `
+              "/DIconFile=$((Resolve-Path windows\runner\resources\app_icon.ico).Path)" `
+              "/DOutputDir=$env:GITHUB_WORKSPACE" "/DOutputBase=$setupBase" `
+              "$env:GITHUB_WORKSPACE\ci\installer\corewing.iss"
+            if ($LASTEXITCODE -ne 0) { throw "ISCC failed ($LASTEXITCODE)" }
+            # scripts/update_readme.py links the *-setup.exe asset when present.
+            $assets = @("$setupBase.exe") + $assets
+            "setup=$setupBase.exe" >> $env:GITHUB_OUTPUT
+          }
           "asset=$asset" >> $env:GITHUB_OUTPUT
+          "files=$($assets -join ' ')" >> $env:GITHUB_OUTPUT
           "version=$version" >> $env:GITHUB_OUTPUT
           "build=$build" >> $env:GITHUB_OUTPUT
           "sha=$sha" >> $env:GITHUB_OUTPUT
@@ -109,6 +146,8 @@ jobs:
           SHA: ${{ steps.pkg.outputs.sha }}
           REF: ${{ inputs.ref }}
           ASSET: ${{ steps.pkg.outputs.asset }}
+          SETUP: ${{ steps.pkg.outputs.setup }}
+          FILES: ${{ steps.pkg.outputs.files }}
         run: |
           tag="v${VERSION}-${BUILD}-win.${{ github.run_number }}"
           {
@@ -125,18 +164,20 @@ jobs:
             echo "CoreWing 电脑版 (Windows 10 / 11, 64 位)"
             echo
             echo "- 版本 ${VERSION} (构建 ${BUILD}, 源码 ${SHA}, 分支 ${REF})"
-            echo "- 下载 ${ASSET}, 解压后运行 CoreWing\\CoreWing.exe"
+            echo "- 安装版: 下载 ${SETUP} 运行安装, 之后从开始菜单 (或桌面图标) 打开 CoreWing; 装过旧版直接覆盖安装即可, 数据保留"
+            echo "- 免安装版: 下载 ${ASSET}, 解压后运行 CoreWing\\CoreWing.exe"
             echo "- 程序未签名, 首次运行如被 SmartScreen 拦截, 点\"更多信息 → 仍要运行\""
             echo "- OpenIPC 网卡和处于刷写 (DFU) 模式的飞控需要先用 Zadig 装 WinUSB 驱动"
           } > notes.md
-          gh release create "$tag" "$ASSET" --repo "${{ github.repository }}" --title "CoreWing Windows ${VERSION} (${BUILD})" --notes-file notes.md --latest
+          # shellcheck disable=SC2086 # FILES is a space-separated list of file names
+          gh release create "$tag" $FILES --repo "${{ github.repository }}" --title "CoreWing Windows ${VERSION} (${BUILD})" --notes-file notes.md --latest
 
       - name: Upload artifact
         if: ${{ !(inputs.release && inputs.mode == 'release') }}
         uses: actions/upload-artifact@v4
         with:
           name: CoreWing-windows-${{ inputs.mode }}
-          path: ${{ steps.pkg.outputs.asset }}
+          path: CoreWing-*-windows-x64*
           retention-days: 7
           if-no-files-found: error
 
