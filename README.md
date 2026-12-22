@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.19-1835-windows-x64.zip](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1835-win.23/CoreWing-2.1.19-1835-windows-x64.zip) — 2.1.19 (1835), 2026-12-22
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.19-1835-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1835-win.23/CoreWing-2.1.19-1835-windows-x64-setup.exe) — 2.1.19 (1835), 2026-12-22
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,7 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
-| 2026-12-22 | Windows | 2.1.19 (1835) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1835-win.23/CoreWing-2.1.19-1835-windows-x64.zip) | 新增 3D 视图：日志回放和实时遥测可切换到 3D 地形（左键平移、右键 / 中键旋转、滚轮朝指针缩放）；ArduPilot / PX4 航线规划可在 3D 里选航点、拖动改高度；固定翼 / 垂起显示飞翼、旋翼机显示穿越机，解锁后螺旋桨转动<br>机型、舵面、磁力计 3D 预览改为原生渲染，打开更快（Windows 不再依赖系统浏览器组件）<br>iNav / Betaflight 新增「飞前检查」：说明无法解锁的原因并体检配置<br>航线规划新增 VTOL 起飞 / 降落<br>模拟图传更换解码器，画面更稳定；新增图传伴音，可切 4:3 / 16:9<br>遥测页布局统一，地图拖动退出跟随、缩放不退出<br>地图默认自动缓存，离线缓存不再限容量<br>飞行日志在 4 颗星或解锁后开始录制<br>ELRS / Sirius USB 烧录更稳定；OpenIPC 显示链路状态，配置改为弹窗编辑<br>修复输入框（如 UDP / TCP 主机地址）显示为灰块<br>修复模拟图传在电脑上不会切换到 USB 3、拔掉网卡没有提示<br>修复 Rotorflight 离开电机测试时停转指令可能发不出<br>修复工具页窗口较矮时搜索框丢失焦点 |
+| 2026-12-22 | Windows | 2.1.19 (1835) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1835-win.23/CoreWing-2.1.19-1835-windows-x64-setup.exe) | 新增 3D 视图：日志回放和实时遥测可切换到 3D 地形（左键平移、右键 / 中键旋转、滚轮朝指针缩放）；ArduPilot / PX4 航线规划可在 3D 里选航点、拖动改高度；固定翼 / 垂起显示飞翼、旋翼机显示穿越机，解锁后螺旋桨转动<br>机型、舵面、磁力计 3D 预览改为原生渲染，打开更快（Windows 不再依赖系统浏览器组件）<br>iNav / Betaflight 新增「飞前检查」：说明无法解锁的原因并体检配置<br>航线规划新增 VTOL 起飞 / 降落<br>模拟图传更换解码器，画面更稳定；新增图传伴音，可切 4:3 / 16:9<br>遥测页布局统一，地图拖动退出跟随、缩放不退出<br>地图默认自动缓存，离线缓存不再限容量<br>飞行日志在 4 颗星或解锁后开始录制<br>ELRS / Sirius USB 烧录更稳定；OpenIPC 显示链路状态，配置改为弹窗编辑<br>修复输入框（如 UDP / TCP 主机地址）显示为灰块<br>修复模拟图传在电脑上不会切换到 USB 3、拔掉网卡没有提示<br>修复 Rotorflight 离开电机测试时停转指令可能发不出<br>修复工具页窗口较矮时搜索框丢失焦点 |
 | 2026-12-22 | Windows | 2.1.19 (1833) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1833-win.22/CoreWing-2.1.19-1833-windows-x64.zip) | 新增 3D 视图：日志回放和实时遥测可切换到 3D 地形视图<br>航线规划支持 3D 航点预览，2D / 3D 切换时保留轨迹<br>航线规划新增 VTOL 起飞 / 降落航线工具（垂直起降固定翼）<br>模拟图传接收更换解码器，画面更稳定；新增图传伴音<br>地图离线缓存取消容量上限<br>修复工具页在窗口较矮时搜索框丢失焦点 |
 | 2026-12-21 | Windows | 2.1.18 (1829) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.18-1829-win.21/CoreWing-2.1.18-1829-windows-x64.zip) | 修复电脑版输入框（如 UDP / TCP 连接的主机地址）显示为灰块的问题<br>遥测页统一布局：ArduPilot/PX4、iNav/Betaflight、CRSF 三类遥测页的浮层位置与地图行为保持一致<br>遥测地图手势优化：单指拖动退出跟随，缩放不再退出跟随并自动重新居中<br>地图瓦片自动缓存默认开启 |
 | 2026-12-21 | Windows | 2.1.18 (1828) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.18-1828-win.20/CoreWing-2.1.18-1828-windows-x64.zip) | 遥测页统一布局：ArduPilot/PX4、iNav/Betaflight、CRSF 三类遥测页的浮层位置与地图行为保持一致<br>遥测地图手势优化：单指拖动退出跟随，缩放不再退出跟随并自动重新居中<br>地图瓦片自动缓存默认开启<br>电脑版导出文件选择目录更稳定<br>依赖库升级 |
