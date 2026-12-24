@@ -23,10 +23,10 @@ on:
         description: What changed in this build (one item per line, shown in the release and the README history)
         default: ''
       publish:
-        description: Push the installer to the in-app update backend (beta = testers only, stable = all users; needs release)
+        description: Push the installer to the in-app update backend (stable = all users, beta = testers only; needs release)
         type: choice
-        options: [beta, stable, none]
-        default: beta
+        options: [stable, beta, none]
+        default: stable
 
 concurrency:
   group: windows-${{ inputs.ref }}
@@ -201,45 +201,17 @@ jobs:
     uses: ./.github/workflows/update-readme.yml
 
   # Registers the installer with the backend the app asks for updates.
-  # A separate job, so a failed upload can be re-run without rebuilding.
+  # A separate workflow, so an upload can be re-run (or a beta build promoted)
+  # without rebuilding: publish-backend.yml, by release tag.
   publish-backend:
     needs: build
     if: ${{ inputs.release && inputs.mode == 'release' && inputs.publish != 'none' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
     permissions:
       contents: read
-    steps:
-      - name: Download installer
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.build.outputs.tag }}
-          SETUP: ${{ needs.build.outputs.setup }}
-        run: gh release download "$TAG" --repo "${{ github.repository }}" --pattern "$SETUP"
-
-      - name: Upload to backend
-        env:
-          CI_TOKEN: ${{ secrets.BACKEND_CI_TOKEN }}
-          BACKEND_URL: https://backend-api.corewing.com
-          SETUP: ${{ needs.build.outputs.setup }}
-          VERSION: ${{ needs.build.outputs.version }}
-          BUILD: ${{ needs.build.outputs.build }}
-          NOTES: ${{ inputs.notes }}
-          CHANNEL: ${{ inputs.publish }}
-        run: |
-          args=()
-          # Same clean-up as the release notes; without notes the backend keeps what it has.
-          notes="$(printf '%s\n' "$NOTES" | sed -e 's/\r$//' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*[-*][[:space:]]*//' -e 's/^/- /')"
-          if [ -n "$notes" ]; then args+=(--form-string "changelog=$notes"); fi
-          # beta: leave isBeta out. New versions default to beta, and re-running
-          # an already promoted version must not pull it back from users.
-          if [ "$CHANNEL" = stable ]; then args+=(--form-string "isBeta=0"); fi
-          code=0
-          curl -sS --fail-with-body --connect-timeout 30 --max-time 1500 -o response.json \
-            -H "X-CI-Token: $CI_TOKEN" -F "file=@$SETUP" \
-            --form-string "version=$VERSION" --form-string "versionCode=$BUILD" "${args[@]}" \
-            "$BACKEND_URL/ci/app-version/windows" || code=$?
-          if [ -f response.json ]; then cat response.json; echo; fi
-          if [ "$code" -ne 0 ]; then exit "$code"; fi
-          # The backend answers some errors with HTTP 200 and a code in the body.
-          jq -e '.code == 200' response.json > /dev/null
+    uses: ./.github/workflows/publish-backend.yml
+    with:
+      tag: ${{ needs.build.outputs.tag }}
+      channel: ${{ inputs.publish }}
+      notes: ${{ inputs.notes }}
+    secrets:
+      BACKEND_CI_TOKEN: ${{ secrets.BACKEND_CI_TOKEN }}

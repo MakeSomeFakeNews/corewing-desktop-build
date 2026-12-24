@@ -1,0 +1,95 @@
+name: publish-backend
+
+# Registers a released Windows installer with the backend the app asks for
+# updates. Called by windows.yml after it publishes; can also be run by hand
+# for an existing release (retry a failed upload, or promote a beta build to
+# stable) without rebuilding.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      channel:
+        type: string
+        default: stable
+      notes:
+        type: string
+        default: ''
+    secrets:
+      BACKEND_CI_TOKEN:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v2.1.20-1845-win.30
+        required: true
+      channel:
+        description: stable = all users, beta = testers only
+        type: choice
+        options: [stable, beta]
+        default: stable
+      notes:
+        description: What changed (one item per line); empty keeps what the backend has
+        default: ''
+
+concurrency:
+  group: publish-backend-${{ inputs.tag }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          # v<version>-<build number>-win.<run>
+          if [[ ! "$TAG" =~ ^v([0-9.]+)-([0-9]+)-win\.[0-9]+$ ]]; then
+            echo "::error::Not a Windows release tag: $TAG"; exit 1
+          fi
+          {
+            echo "VERSION=${BASH_REMATCH[1]}"
+            echo "BUILD=${BASH_REMATCH[2]}"
+          } >> "$GITHUB_ENV"
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern '*-setup.exe' --dir dl
+          setup="$(ls dl/*-setup.exe)"
+          echo "SETUP=$setup" >> "$GITHUB_ENV"
+          ls -l "$setup"
+
+      - name: Upload to backend
+        env:
+          CI_TOKEN: ${{ secrets.BACKEND_CI_TOKEN }}
+          BACKEND_URL: https://backend-api.corewing.com
+          NOTES: ${{ inputs.notes }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          echo "version $VERSION, build $BUILD, channel $CHANNEL"
+          args=()
+          # Same clean-up as the release notes; without notes the backend keeps what it has.
+          notes="$(printf '%s\n' "$NOTES" | sed -e 's/\r$//' -e '/^[[:space:]]*$/d' -e 's/^[[:space:]]*[-*][[:space:]]*//' -e 's/^/- /')"
+          if [ -n "$notes" ]; then args+=(--form-string "changelog=$notes"); fi
+          # beta: leave isBeta out. New versions default to beta, and re-running
+          # an already promoted version must not pull it back from users.
+          if [ "$CHANNEL" = stable ]; then args+=(--form-string "isBeta=0"); fi
+          # No -s: curl's progress meter goes to stderr, the awk script turns it
+          # into a log line every 5 s (uploaded / total, speed, time left).
+          set +e
+          curl -S --fail-with-body --connect-timeout 30 --max-time 1500 -o response.json \
+            -H "X-CI-Token: $CI_TOKEN" -F "file=@$SETUP" \
+            --form-string "version=$VERSION" --form-string "versionCode=$BUILD" "${args[@]}" \
+            "$BACKEND_URL/ci/app-version/windows" 2>&1 |
+            tr '\r' '\n' | awk -f scripts/upload_progress.awk
+          code="${PIPESTATUS[0]}"
+          set -e
+          if [ -f response.json ]; then cat response.json; echo; fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          # The backend answers some errors with HTTP 200 and a code in the body.
+          jq -e '.code == 200' response.json > /dev/null
