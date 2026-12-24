@@ -19,6 +19,9 @@ on:
     secrets:
       BACKEND_CI_TOKEN:
         required: true
+      # Optional proxy URL for the upload (http://user:pass@host:port).
+      BACKEND_PROXY:
+        required: false
   workflow_dispatch:
     inputs:
       tag:
@@ -67,6 +70,7 @@ jobs:
       - name: Upload to backend
         env:
           CI_TOKEN: ${{ secrets.BACKEND_CI_TOKEN }}
+          PROXY: ${{ secrets.BACKEND_PROXY }}
           BACKEND_URL: https://backend-api.corewing.com
           NOTES: ${{ inputs.notes }}
           CHANNEL: ${{ inputs.channel }}
@@ -81,6 +85,14 @@ jobs:
           if [ "$CHANNEL" = stable ]; then args+=(--form-string "isBeta=0"); fi
           # The link from the runner to the backend (mainland China) can drop to
           # ~40 KB/s, so an 83 MB installer may need over half an hour.
+          # The direct link is slow; with the BACKEND_PROXY secret set the upload
+          # goes through that proxy. Its host is masked too: curl names it in errors.
+          if [ -n "$PROXY" ]; then
+            host="${PROXY##*@}"; host="${host#*://}"
+            echo "::add-mask::${host%%:*}"
+            args+=(--proxy "$PROXY")
+            echo "uploading through the proxy"
+          fi
           # No -s: curl's progress meter goes to stderr, the awk script turns it
           # into a log line every 5 s (uploaded / total, speed, time left).
           set +e

@@ -215,3 +215,4 @@ jobs:
       notes: ${{ inputs.notes }}
     secrets:
       BACKEND_CI_TOKEN: ${{ secrets.BACKEND_CI_TOKEN }}
+      BACKEND_PROXY: ${{ secrets.BACKEND_PROXY }}
