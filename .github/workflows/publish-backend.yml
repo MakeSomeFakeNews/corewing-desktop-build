@@ -40,7 +40,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     permissions:
       contents: read
     steps:
@@ -79,10 +79,12 @@ jobs:
           # beta: leave isBeta out. New versions default to beta, and re-running
           # an already promoted version must not pull it back from users.
           if [ "$CHANNEL" = stable ]; then args+=(--form-string "isBeta=0"); fi
+          # The link from the runner to the backend (mainland China) can drop to
+          # ~40 KB/s, so an 83 MB installer may need over half an hour.
           # No -s: curl's progress meter goes to stderr, the awk script turns it
           # into a log line every 5 s (uploaded / total, speed, time left).
           set +e
-          curl -S --fail-with-body --connect-timeout 30 --max-time 1500 -o response.json \
+          curl -S --fail-with-body --connect-timeout 30 --max-time 6600 -o response.json \
             -H "X-CI-Token: $CI_TOKEN" -F "file=@$SETUP" \
             --form-string "version=$VERSION" --form-string "versionCode=$BUILD" "${args[@]}" \
             "$BACKEND_URL/ci/app-version/windows" 2>&1 |
