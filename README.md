@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.20-1843-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1843-win.28/CoreWing-2.1.20-1843-windows-x64-setup.exe) — 2.1.20 (1843), 2026-12-23
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.20-1844-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1844-win.29/CoreWing-2.1.20-1844-windows-x64-setup.exe) — 2.1.20 (1844), 2026-12-24
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-24 | Windows | 2.1.20 (1844) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1844-win.29/CoreWing-2.1.20-1844-windows-x64-setup.exe) | 新增应用内更新：有新版本时直接下载安装包并启动安装，不再跳转浏览器<br>修复参数编辑弹窗打开期间列表刷新后，点应用 / 取消报错<br>修复离开烧录页后串口扫描没有立即停止 |
 | 2026-12-23 | Windows | 2.1.20 (1843) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1843-win.28/CoreWing-2.1.20-1843-windows-x64-setup.exe) | 版本号升级到 2.1.20，功能与 2.1.19 (1842) 相同 |
 | 2026-12-23 | Windows | 2.1.19 (1842) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1842-win.27/CoreWing-2.1.19-1842-windows-x64-setup.exe) | 修复离开烧录页后仍每秒扫描串口 |
 | 2026-12-23 | Windows | 2.1.19 (1841) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.19-1841-win.26/CoreWing-2.1.19-1841-windows-x64-setup.exe) | 3D 视图跟随飞机时拖动改为临时环视，松手 3 秒后自动回正；航点图标与飞机重叠时变半透明<br>设备详情页显示飞控固件 / 版本 / 机名<br>飞行日志改为本地备份；日志回放跳转更快，CRSF 日志跳转后轨迹与航程不再累加<br>调参页面装载更快，HUD / 传感器曲线更流畅<br>修复 iNav 保存误报成功、装载失败后页面卡住<br>修复 ArduPilot 参数导入在断线 / 重启时不停下<br>修复 ELRS / Sirius 刷写：离开页面不再继续上传，刷写前核对芯片，取消立即生效<br>修复超宽视频流被左右裁切 |
