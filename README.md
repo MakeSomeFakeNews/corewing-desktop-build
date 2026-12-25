@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.21-1848-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1848-win.33/CoreWing-2.1.21-1848-windows-x64-setup.exe) — 2.1.21 (1848), 2026-12-25
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.21-1849-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1849-win.34/CoreWing-2.1.21-1849-windows-x64-setup.exe) — 2.1.21 (1849), 2026-12-25
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-25 | Windows | 2.1.21 (1849) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1849-win.34/CoreWing-2.1.21-1849-windows-x64-setup.exe) | Windows 版支持生成「飞行视频」：在日志回放里一键把飞行生成 3D 短片<br>飞行视频的设置和字幕显示优化 |
 | 2026-12-25 | Windows | 2.1.21 (1848) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1848-win.33/CoreWing-2.1.21-1848-windows-x64-setup.exe) | 日志回放新增「飞行视频」：一键把飞行生成 3D 短片<br>日志回放支持导入日志，包括 ArduPilot（.bin / .log）和 PX4（.ulg）机载日志<br>CoreWing 无线固件升级时可选择固件类型 |
 | 2026-12-25 | Windows | 2.1.20 (1847) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1847-win.32/CoreWing-2.1.20-1847-windows-x64-setup.exe) | 遥测页全新布局，与日志回放统一<br>航线规划页全新布局<br>日志回放重做成全屏地图的复盘界面<br>飞行日志分析：图表数值框、数据表筛选、消息搜索<br>模拟图传扫台更准 |
 | 2026-12-25 | Windows | 2.1.20 (1846) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1846-win.31/CoreWing-2.1.20-1846-windows-x64-setup.exe) | 新增 ArduPilot / PX4 飞行日志分析工具：曲线、FFT 频谱、自动体检，可导出 KML / GPX / Matlab<br>黑匣子分析界面整体优化，布局随窗口大小自适应<br>模拟图传接收机拔掉网卡后重新插上会自动重连<br>蓝牙连接更稳定：断线和写入失败会立即提示<br>设备功能与设备识别逻辑整理 |
