@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.20-1846-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1846-win.31/CoreWing-2.1.20-1846-windows-x64-setup.exe) — 2.1.20 (1846), 2026-12-25
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.20-1847-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1847-win.32/CoreWing-2.1.20-1847-windows-x64-setup.exe) — 2.1.20 (1847), 2026-12-25
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-25 | Windows | 2.1.20 (1847) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1847-win.32/CoreWing-2.1.20-1847-windows-x64-setup.exe) | 遥测页全新布局，与日志回放统一<br>航线规划页全新布局<br>日志回放重做成全屏地图的复盘界面<br>飞行日志分析：图表数值框、数据表筛选、消息搜索<br>模拟图传扫台更准 |
 | 2026-12-25 | Windows | 2.1.20 (1846) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1846-win.31/CoreWing-2.1.20-1846-windows-x64-setup.exe) | 新增 ArduPilot / PX4 飞行日志分析工具：曲线、FFT 频谱、自动体检，可导出 KML / GPX / Matlab<br>黑匣子分析界面整体优化，布局随窗口大小自适应<br>模拟图传接收机拔掉网卡后重新插上会自动重连<br>蓝牙连接更稳定：断线和写入失败会立即提示<br>设备功能与设备识别逻辑整理 |
 | 2026-12-24 | Windows | 2.1.20 (1845) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1845-win.30/CoreWing-2.1.20-1845-windows-x64-setup.exe) | Betaflight：传感器页新增机身对齐向导和完整磁力计校准<br>Betaflight：切换页面时提示未保存的改动，电机测试时按任意键停止<br>Betaflight：同步上游最新调参界面（OSD、图传、LED、失控保护、PID 等）<br>iNav：完善 10.x 固件支持（PID 调参、调整功能、黑匣子速率）<br>iNav：航线规划增加航段计算和路线警告 |
 | 2026-12-24 | Windows | 2.1.20 (1844) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.20-1844-win.29/CoreWing-2.1.20-1844-windows-x64-setup.exe) | 新增应用内更新：有新版本时直接下载安装包并启动安装，不再跳转浏览器<br>修复参数编辑弹窗打开期间列表刷新后，点应用 / 取消报错<br>修复离开烧录页后串口扫描没有立即停止 |
