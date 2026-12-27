@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.21-1851-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1851-win.36/CoreWing-2.1.21-1851-windows-x64-setup.exe) — 2.1.21 (1851), 2026-12-25
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.22-1852-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1852-win.37/CoreWing-2.1.22-1852-windows-x64-setup.exe) — 2.1.22 (1852), 2026-12-27
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-27 | Windows | 2.1.22 (1852) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1852-win.37/CoreWing-2.1.22-1852-windows-x64-setup.exe) | 3D 视图显示房屋：屋顶取卫星图颜色，玻璃幕墙、坡屋顶<br>离线地图区域会一并缓存 3D 用的地形和房屋<br>ArduPilot 飞行数据页平板 / 电脑版重做<br>飞行视频按解锁和垂起状态转动螺旋桨 |
 | 2026-12-25 | Windows | 2.1.21 (1851) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1851-win.36/CoreWing-2.1.21-1851-windows-x64-setup.exe) | 引导页、电脑版设备页和「我的」页重做<br>输入弹窗样式统一<br>地图新增谷歌卫星图源<br>3D 视图识别固定翼布局，新增 T 尾 / V 尾模型，尾翼舵面可动 |
 | 2026-12-25 | Windows | 2.1.21 (1850) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1850-win.35/CoreWing-2.1.21-1850-windows-x64-setup.exe) | 电脑版可自动发现局域网内的 TCP / UDP 设备<br>Windows 版支持蓝牙连接<br>3D 视图按机型显示模型：垂起会随飞行阶段变化，新增无人车模型 |
 | 2026-12-25 | Windows | 2.1.21 (1849) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.21-1849-win.34/CoreWing-2.1.21-1849-windows-x64-setup.exe) | Windows 版支持生成「飞行视频」：在日志回放里一键把飞行生成 3D 短片<br>飞行视频的设置和字幕显示优化 |
