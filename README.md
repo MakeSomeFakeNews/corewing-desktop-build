@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.22-1854-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1854-win.39/CoreWing-2.1.22-1854-windows-x64-setup.exe) — 2.1.22 (1854), 2026-12-29
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.1.22-1855-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1855-win.40/CoreWing-2.1.22-1855-windows-x64-setup.exe) — 2.1.22 (1855), 2026-12-29
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | Windows | 2.1.22 (1855) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1855-win.40/CoreWing-2.1.22-1855-windows-x64-setup.exe) | 黑匣子分析支持直接从飞控下载日志（INAV / Betaflight / Rotorflight） |
 | 2026-12-29 | Windows | 2.1.22 (1854) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1854-win.39/CoreWing-2.1.22-1854-windows-x64-setup.exe) | iNav / Betaflight 调参新增开关向导、一键返航、一键修复和 OSD 模板<br>iNav / Betaflight 调参页切页淡入、统一滑块<br>可以从其他应用直接打开飞行日志（tlog / bin / log / ulg / cwlog），双击即进回放<br>设备列表支持批量删除<br>写进飞控的名称只能输入英文、数字和符号<br>Betaflight 模式 / 调整页的实时通道值不再挡住滑块 |
 | 2026-12-27 | Windows | 2.1.22 (1853) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1853-win.38/CoreWing-2.1.22-1853-windows-x64-setup.exe) | 工具功能页重做：刷写、计算器、找机、Remote ID、离线地图、日志列表、语音播报<br>飞行视频等房屋加载齐再出画面<br>地图下载断线后会自动重试 |
 | 2026-12-27 | Windows | 2.1.22 (1852) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1852-win.37/CoreWing-2.1.22-1852-windows-x64-setup.exe) | 3D 视图显示房屋：屋顶取卫星图颜色，玻璃幕墙、坡屋顶<br>离线地图区域会一并缓存 3D 用的地形和房屋<br>ArduPilot 飞行数据页平板 / 电脑版重做<br>飞行视频按解锁和垂起状态转动螺旋桨 |
