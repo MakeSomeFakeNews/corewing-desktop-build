@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.2.0-1857-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1857-win.42/CoreWing-2.2.0-1857-windows-x64-setup.exe) — 2.2.0 (1857), 2026-12-30
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.2.0-1858-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1858-win.43/CoreWing-2.2.0-1858-windows-x64-setup.exe) — 2.2.0 (1858), 2026-12-30
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2026-12-30 | Windows | 2.2.0 (1858) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1858-win.43/CoreWing-2.2.0-1858-windows-x64-setup.exe) | 2D 和 3D 视图切换更自然，画面衔接流畅<br>2D 地图的飞机图标与 3D 机型一致<br>切换到 3D 时影像更清晰，不再闪现加载进度 |
 | 2026-12-30 | Windows | 2.2.0 (1857) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1857-win.42/CoreWing-2.2.0-1857-windows-x64-setup.exe) | 全新自研 2D 地图：移动、缩放更流畅，飞机和镜头平滑移动<br>智能跟随：飞得越快视野越大；锁定时可切换正北朝上 / 航向朝上<br>地图测距；飞机飞出画面时指示方向<br>3D 视图加载更快，并显示加载进度；新增虚拟地形 |
 | 2026-12-29 | Windows | 2.1.22 (1856) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1856-win.41/CoreWing-2.1.22-1856-windows-x64-setup.exe) | 修复滚动到头回弹时画面抖动 |
 | 2026-12-29 | Windows | 2.1.22 (1855) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.22-1855-win.40/CoreWing-2.1.22-1855-windows-x64-setup.exe) | 黑匣子分析支持直接从飞控下载日志（INAV / Betaflight / Rotorflight） |
