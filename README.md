@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.2.0-1859-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1859-win.44/CoreWing-2.2.0-1859-windows-x64-setup.exe) — 2.2.0 (1859), 2026-12-30
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.2.0-1860-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1860-win.45/CoreWing-2.2.0-1860-windows-x64-setup.exe) — 2.2.0 (1860), 2027-01-01
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2027-01-01 | Windows | 2.2.0 (1860) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1860-win.45/CoreWing-2.2.0-1860-windows-x64-setup.exe) | 修复参数编辑窗口打开时断线重连，点应用会报错、改动丢失的问题<br>修复自动重连期间认不出当前设备的问题 |
 | 2026-12-30 | Windows | 2.2.0 (1859) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1859-win.44/CoreWing-2.2.0-1859-windows-x64-setup.exe) | 3D 视图更省电，长时间使用发热更低<br>飞机盘旋时不再反复加载同一片地形<br>3D 加载进度显示更稳定 |
 | 2026-12-30 | Windows | 2.2.0 (1858) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1858-win.43/CoreWing-2.2.0-1858-windows-x64-setup.exe) | 2D 和 3D 视图切换更自然，画面衔接流畅<br>2D 地图的飞机图标与 3D 机型一致<br>切换到 3D 时影像更清晰，不再闪现加载进度 |
 | 2026-12-30 | Windows | 2.2.0 (1857) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1857-win.42/CoreWing-2.2.0-1857-windows-x64-setup.exe) | 全新自研 2D 地图：移动、缩放更流畅，飞机和镜头平滑移动<br>智能跟随：飞得越快视野越大；锁定时可切换正北朝上 / 航向朝上<br>地图测距；飞机飞出画面时指示方向<br>3D 视图加载更快，并显示加载进度；新增虚拟地形 |
