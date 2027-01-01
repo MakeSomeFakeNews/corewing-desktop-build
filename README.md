@@ -5,7 +5,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 ## 下载
 
 <!-- downloads:start -->
-- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.2.0-1863-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1863-win.48/CoreWing-2.2.0-1863-windows-x64-setup.exe) — 2.2.0 (1863), 2027-01-01
+- **Windows** (Windows 10 / 11, 64 位): [CoreWing-2.2.0-1864-windows-x64-setup.exe](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1864-win.49/CoreWing-2.2.0-1864-windows-x64-setup.exe) — 2.2.0 (1864), 2027-01-01
 - **Android** (安卓手机 / 平板, arm64): [CoreWing-android-arm64.apk](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.1.16-android.2/CoreWing-android-arm64.apk) — 2.1.16 (#2), 2026-12-08
 <!-- downloads:end -->
 
@@ -16,6 +16,7 @@ CoreWing 调参 App 的安装包: 电脑版 (Windows) 和安卓版。
 <!-- history:start -->
 | 日期 | 平台 | 版本 | 下载 | 更新内容 |
 | --- | --- | --- | --- | --- |
+| 2027-01-01 | Windows | 2.2.0 (1864) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1864-win.49/CoreWing-2.2.0-1864-windows-x64-setup.exe) | 修复双发飞机模拟电机停转时只停一边的问题<br>飞行画面里能看到襟翼和双发<br>修复舵机速度选 0.12 秒不生效、没有信号的输出口点回中会打到底的问题<br>修复拖动设置时模拟飞机清单可能丢失的问题 |
 | 2027-01-01 | Windows | 2.2.0 (1863) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1863-win.48/CoreWing-2.2.0-1863-windows-x64-setup.exe) | 工具箱新增 FPV 模拟器入口<br>模拟器可以自己配舵机接线：3D 预览舵面动作，接错了直接提示，可一键恢复<br>模拟器新增舵机行程、中位、速度设置，以及襟翼和双发<br>修复 ArduPilot 使用高清图传预设时 OSD 挤到右边的问题 |
 | 2027-01-01 | Windows | 2.2.0 (1862) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1862-win.47/CoreWing-2.2.0-1862-windows-x64-setup.exe) | 模拟器新增镜头云台，可用遥控器开关切换第一视角 / 机外跟随<br>蓝牙摇杆改用 ELRS 原始通道，不用配对，16 个通道全部可用（需要支持该功能的 ELRS 固件）<br>修复 INAV 修改 OSD 画幅后飞行时位置错乱的问题<br>修复点击画面后 Esc / 空格失效的问题 |
 | 2027-01-01 | Windows | 2.2.0 (1861) | [下载](https://github.com/MakeSomeFakeNews/corewing-desktop-build/releases/download/v2.2.0-1861-win.46/CoreWing-2.2.0-1861-windows-x64-setup.exe) | 新增固定翼 FPV 模拟器：真固件 + 3D 地图，支持 EdgeTX USB 摇杆和 ELRS 蓝牙摇杆<br>新增体验模式：不接飞控也能体验调参和遥测<br>3D 视图画面更清晰、更流畅，绕圈飞行不再重复加载地面 |
